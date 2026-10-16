@@ -1,0 +1,12 @@
+node_id,name,type,lat,lon
+ELP,El Paso International Airport,airport_origin,31.807,-106.378
+ABQ,Albuquerque International Sunport,airport_alternate,35.04,-106.609
+MAF,Midland International Air & Space Port,airport_alternate,31.943,-102.202
+TUS,Tucson International Airport,airport_alternate,32.116,-110.941
+LBB,Lubbock Preston Smith International,airport_alternate,33.664,-101.823
+PHX,Phoenix Sky Harbor International,airport_alternate,33.437,-112.008
+STT,UP Santa Teresa Intermodal Terminal,rail_terminal,31.84,-106.7
+BRO,Brownsville (Starbase / Port of Brownsville),destination,25.906,-97.426
+IAH,Houston,destination,29.99,-95.336
+SAT,San Antonio,destination,29.534,-98.469
+DFW,Dallas-Fort Worth,destination,32.897,-97.038

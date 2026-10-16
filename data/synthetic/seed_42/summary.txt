@@ -1,0 +1,61 @@
+## Events per scenario
+
+                            events  median_actual_h  max_actual_h
+scenario                                                         
+critical_cargo_stress_test     150             6.06        106.36
+drone_incursions               300             1.60         32.10
+elpaso_2026_replay               1             7.40          7.40
+long_closures                  150            15.61        280.55
+maquiladora_peak               200             1.59         36.86
+mixed_baseline                1000             1.49        113.88
+space_launch_campaign          200             1.44         50.25
+weather_ground_stops           300             1.26          6.81
+
+## Hindsight level mix (share of shipments)
+
+                            level_1  level_2  level_3  shipments
+scenario                                                        
+critical_cargo_stress_test    0.288    0.025    0.686       2281
+drone_incursions              0.022    0.105    0.873       4767
+elpaso_2026_replay            0.000    0.000    1.000         69
+long_closures                 0.287    0.010    0.702       2296
+maquiladora_peak              0.016    0.062    0.923       4162
+mixed_baseline                0.016    0.091    0.892      16109
+space_launch_campaign         0.012    0.107    0.881       3208
+weather_ground_stops          0.007    0.117    0.875       4698
+
+## Hindsight best action (share of shipments)
+
+best_action_hindsight       reroute_now  wait_30m_then_reroute  wait_3h_then_reroute  wait_until_reopen
+scenario                                                                                               
+critical_cargo_stress_test        0.288                  0.025                 0.281              0.405
+drone_incursions                  0.022                  0.105                 0.612              0.262
+elpaso_2026_replay                0.000                  0.000                 0.000              1.000
+long_closures                     0.287                  0.010                 0.033              0.669
+maquiladora_peak                  0.016                  0.062                 0.685              0.238
+mixed_baseline                    0.016                  0.091                 0.667              0.225
+space_launch_campaign             0.012                  0.107                 0.652              0.228
+weather_ground_stops              0.007                  0.117                 0.732              0.143
+
+## Total cost by policy (USD, millions)
+
+scenario                          critical_cargo_stress_test  drone_incursions  elpaso_2026_replay  long_closures  maquiladora_peak  mixed_baseline  space_launch_campaign  weather_ground_stops     ALL
+always_level_1 (reroute now)                           16.58              8.28                0.12           3.83              7.25           27.30                   6.74                  7.80   77.90
+always_level_2 (wait 30 min)                           18.81              8.09                0.13           4.11              7.50           26.80                   6.67                  7.41   79.52
+always_level_3 (wait 3 h)                              24.10              3.72                0.26           5.99              3.20           10.40                   2.48                  1.76   51.90
+always_wait (never reroute)                            65.12              1.79                0.00          59.41              1.27            9.45                   3.76                  0.00  140.80
+rule_baseline (announced vs TTS)                       16.18              5.27                0.12           4.06              3.65           12.55                   3.45                  2.19   47.47
+hindsight_best (upper bound)                            6.76              0.26                0.00           1.50              0.16            0.44                   0.15                 -0.01    9.25
+
+## Rule baseline accuracy vs hindsight level
+
+                            accuracy
+scenario                            
+critical_cargo_stress_test     0.331
+drone_incursions               0.424
+elpaso_2026_replay             0.000
+long_closures                  0.346
+maquiladora_peak               0.713
+mixed_baseline                 0.674
+space_launch_campaign          0.686
+weather_ground_stops           0.789

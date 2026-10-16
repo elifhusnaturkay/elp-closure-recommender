@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+results/audit_log.csv
+data/synthetic/seed_7/
+data/synthetic/seed_2026/

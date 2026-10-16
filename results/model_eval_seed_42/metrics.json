@@ -1,0 +1,126 @@
+{
+  "data": "data/synthetic/seed_42",
+  "split": {
+    "train_events": 1840,
+    "test_events": 461,
+    "train_shipments": 30006,
+    "test_shipments": 7584
+  },
+  "duration_model": {
+    "test_events": 461,
+    "c_index": 0.847,
+    "median_abs_log_error": 0.325,
+    "coverage_80pct_interval": 0.852,
+    "brier_longer_than_30m": 0.0581,
+    "brier_longer_than_3h": 0.0824,
+    "sigma": 0.63,
+    "duration_multiplier_per_1sd": {
+      "cause_weather_thunderstorm": 0.96,
+      "cause_weather_dust_wind": 1.097,
+      "cause_drone_sighting": 0.753,
+      "cause_security_threat": 1.094,
+      "cause_equipment_atc": 0.968,
+      "cause_runway_incident": 1.307,
+      "announced_log_h": 3.374,
+      "announced_unknown": 1.24,
+      "long_tfr_announced": 0.428,
+      "night": 0.995,
+      "hour_sin": 0.982,
+      "hour_cos": 1.013,
+      "monsoon_season": 0.965,
+      "dust_season": 0.989,
+      "weather_severity": 1.026,
+      "concurrent_ground_stops": 0.996,
+      "drone_reports_24h": 1.015
+    }
+  },
+  "levels": {
+    "rule_baseline": {
+      "accuracy": 0.619,
+      "macro_f1": 0.434,
+      "level_1_recall": 0.696,
+      "level_1_precision": 0.321,
+      "confusion_matrix_rows_true_cols_pred_levels_1_2_3": [
+        [
+          284,
+          87,
+          37
+        ],
+        [
+          49,
+          139,
+          479
+        ],
+        [
+          553,
+          1684,
+          4272
+        ]
+      ]
+    },
+    "classifier_gradient_boosting": {
+      "accuracy": 0.891,
+      "macro_f1": 0.751,
+      "level_1_recall": 0.811,
+      "level_1_precision": 0.697,
+      "confusion_matrix_rows_true_cols_pred_levels_1_2_3": [
+        [
+          331,
+          10,
+          67
+        ],
+        [
+          3,
+          402,
+          262
+        ],
+        [
+          141,
+          340,
+          6028
+        ]
+      ]
+    },
+    "expected_cost_engine": {
+      "accuracy": 0.86,
+      "macro_f1": 0.525,
+      "level_1_recall": 0.806,
+      "level_1_precision": 0.492,
+      "confusion_matrix_rows_true_cols_pred_levels_1_2_3": [
+        [
+          329,
+          0,
+          79
+        ],
+        [
+          11,
+          14,
+          642
+        ],
+        [
+          329,
+          0,
+          6180
+        ]
+      ]
+    }
+  },
+  "total_cost_musd_all_test": {
+    "always_level_1_reroute_now": 16.012,
+    "always_level_2_wait_30m": 16.096,
+    "always_level_3_wait_3h": 11.252,
+    "always_wait_never_reroute": 18.598,
+    "rule_baseline": 9.849,
+    "classifier_gradient_boosting": 6.214,
+    "expected_cost_engine": 4.29,
+    "hindsight_best_lower_bound": 2.22
+  },
+  "elpaso_2026_replay": {
+    "shipments": 69,
+    "engine_actions": {
+      "wait_until_reopen": 69
+    },
+    "engine_cost_usd": 4005.71,
+    "reroute_now_cost_usd": 122562.63
+  }
+}

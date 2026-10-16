@@ -1,0 +1,7 @@
+,critical_cargo_stress_test,drone_incursions,elpaso_2026_replay,long_closures,maquiladora_peak,mixed_baseline,space_launch_campaign,weather_ground_stops,ALL
+always_level_1 (reroute now),16.58,8.28,0.12,3.83,7.25,27.3,6.74,7.8,77.9
+always_level_2 (wait 30 min),18.81,8.09,0.13,4.11,7.5,26.8,6.67,7.41,79.52
+always_level_3 (wait 3 h),24.1,3.72,0.26,5.99,3.2,10.4,2.48,1.76,51.9
+always_wait (never reroute),65.12,1.79,0.0,59.41,1.27,9.45,3.76,0.0,140.8
+rule_baseline (announced vs TTS),16.18,5.27,0.12,4.06,3.65,12.55,3.45,2.19,47.47
+hindsight_best (upper bound),6.76,0.26,0.0,1.5,0.16,0.44,0.15,-0.01,9.25

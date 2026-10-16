@@ -1,0 +1,22 @@
+{
+  "seeds": [
+    42,
+    7,
+    2026
+  ],
+  "winner_by_seed": [
+    {
+      "seed": 7,
+      "method": "adaptive_km_cause"
+    },
+    {
+      "seed": 42,
+      "method": "adaptive_weibull"
+    },
+    {
+      "seed": 2026,
+      "method": "engine_mix_lognormal_km"
+    }
+  ],
+  "best_on_average": "adaptive_mix_lognormal_km"
+}

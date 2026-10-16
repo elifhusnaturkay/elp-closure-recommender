@@ -1,0 +1,9 @@
+,critical_cargo_stress_test,drone_incursions,elpaso_2026_replay,long_closures,maquiladora_peak,mixed_baseline,space_launch_campaign,weather_ground_stops,ALL
+always_level_1_reroute_now,3.538,1.739,0.123,0.696,1.415,5.612,1.391,1.499,16.012
+always_level_2_wait_30m,3.868,1.702,0.133,0.737,1.444,5.497,1.227,1.487,16.096
+always_level_3_wait_3h,5.076,0.889,0.262,1.053,0.751,2.357,0.528,0.335,11.252
+always_wait_never_reroute,12.537,0.671,0.004,4.452,0.397,0.536,0.0,0.0,18.598
+rule_baseline,3.271,1.161,0.123,0.725,0.935,2.442,0.762,0.432,9.849
+classifier_gradient_boosting,2.612,0.416,0.232,1.184,0.299,1.025,0.248,0.198,6.214
+expected_cost_engine,2.714,0.211,0.004,1.033,0.144,0.158,0.028,-0.001,4.29
+hindsight_best_lower_bound,1.829,0.067,0.004,0.219,0.063,0.04,0.0,-0.001,2.22
