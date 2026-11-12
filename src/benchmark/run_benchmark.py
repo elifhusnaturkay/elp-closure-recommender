@@ -77,7 +77,9 @@ def score_method(name, family, sh, levels, costs, fit_s, decide_s):
     return row
 
 
-def run_seed(seed):
+def run_seed(seed, keep_details=False):
+    # keep_details=True also returns the cost of every method for every test shipment
+    # and the fitted duration samples (used by Benchmark v3)
     events, shipments = load_or_make(seed)
     is_test = split_events(events, 0.2, 0)
     test_ids = set(events.loc[is_test, "event_id"])
@@ -89,16 +91,23 @@ def run_seed(seed):
     print(f"\n=== seed {seed}: {len(ev_tr)} train / {len(ev_te)} test closures, {len(sh_te)} test shipments ===")
 
     rows, dur_rows = [], []
+    per_ship = {}
+
+    def add(name, family, sh, levels, costs, fit_s, decide_s):
+        costs = np.asarray(costs, dtype=float)
+        per_ship[name] = costs
+        rows.append(score_method(name, family, sh, levels, costs, fit_s, decide_s))
+
     test_records = sh_te.to_dict("records")
 
     # reference policies (no model)
     for name, col, lvl in [("always_reroute_now", "cost_level_1", 1), ("always_wait_30m", "cost_level_2", 2),
                            ("always_hold_3h", "cost_level_3", 3), ("never_reroute", "cost_always_wait", 3)]:
-        rows.append(score_method(name, "reference", sh_te, np.full(len(sh_te), lvl), sh_te[col].to_numpy(), 0, 0))
-    rows.append(score_method("rule_baseline", "reference", sh_te, sh_te["level_rule_baseline"],
-                             sh_te["cost_rule_baseline"].to_numpy(), 0, 0))
-    rows.append(score_method("hindsight_best", "reference", sh_te, sh_te["level_hindsight"],
-                             sh_te["cost_hindsight_best"].to_numpy(), 0, 0))
+        add(name, "reference", sh_te, np.full(len(sh_te), lvl), sh_te[col].to_numpy(), 0, 0)
+    add("rule_baseline", "reference", sh_te, sh_te["level_rule_baseline"],
+                             sh_te["cost_rule_baseline"].to_numpy(), 0, 0)
+    add("hindsight_best", "reference", sh_te, sh_te["level_hindsight"],
+                             sh_te["cost_hindsight_best"].to_numpy(), 0, 0)
 
     # duration models + expected cost engine + adaptive engine
     fitters = {
@@ -151,8 +160,8 @@ def run_seed(seed):
             acts.append(M.pick_action(exp))
         dec_s = time.time() - t0
         engine_expected[dname] = np.array(exp_list)
-        rows.append(score_method(f"engine_{dname}", "expected_cost_engine", sh_te,
-                                 [M.ACTION_LEVEL[a] for a in acts], realized_cost(sh_te, acts), fit_s, dec_s))
+        add(f"engine_{dname}", "expected_cost_engine", sh_te,
+                                 [M.ACTION_LEVEL[a] for a in acts], realized_cost(sh_te, acts), fit_s, dec_s)
 
         # adaptive engine (re-decides at every check time)
         t0 = time.time()
@@ -162,7 +171,7 @@ def run_seed(seed):
             lv.append(level)
             co.append(cost)
         dec_s = time.time() - t0
-        rows.append(score_method(f"adaptive_{dname}", "adaptive_engine", sh_te, lv, np.array(co), fit_s, dec_s))
+        add(f"adaptive_{dname}", "adaptive_engine", sh_te, lv, np.array(co), fit_s, dec_s)
         print(f"  {dname}: done")
 
     # machine learning on shipment features
@@ -185,8 +194,8 @@ def run_seed(seed):
         t0 = time.time()
         acts = list(clf.predict(F_te))
         dec_s = time.time() - t0
-        rows.append(score_method(cname, "classifier", sh_te, [M.ACTION_LEVEL[a] for a in acts],
-                                 realized_cost(sh_te, acts), fit_s, dec_s))
+        add(cname, "classifier", sh_te, [M.ACTION_LEVEL[a] for a in acts],
+                                 realized_cost(sh_te, acts), fit_s, dec_s)
         print(f"  {cname}: done")
 
     # cost-sensitive: mistakes that cost a lot get a bigger weight
@@ -199,8 +208,8 @@ def run_seed(seed):
     t0 = time.time()
     acts = list(clf.predict(F_te))
     dec_s = time.time() - t0
-    rows.append(score_method("gradient_boosting_cost_weighted", "classifier", sh_te,
-                             [M.ACTION_LEVEL[a] for a in acts], realized_cost(sh_te, acts), fit_s, dec_s))
+    add("gradient_boosting_cost_weighted", "classifier", sh_te,
+                             [M.ACTION_LEVEL[a] for a in acts], realized_cost(sh_te, acts), fit_s, dec_s)
     print("  cost-weighted classifier: done")
 
     # cost regression: one model per action predicts its cost, we pick the cheapest
@@ -212,22 +221,26 @@ def run_seed(seed):
         pred[:, j] = reg.predict(F_te)
     fit_s = time.time() - t0
     acts = [ACTIONS[j] for j in pred.argmin(axis=1)]
-    rows.append(score_method("cost_regression", "cost_regression", sh_te, [M.ACTION_LEVEL[a] for a in acts],
-                             realized_cost(sh_te, acts), fit_s, 0))
+    add("cost_regression", "cost_regression", sh_te, [M.ACTION_LEVEL[a] for a in acts],
+                             realized_cost(sh_te, acts), fit_s, 0)
     print("  cost regression: done")
 
     # ensemble: average of the engine's expected cost and the regression's predicted cost
     for dname in ["lognormal", "mix_lognormal_km"]:
         avg = (engine_expected[dname] + pred) / 2
         acts = [ACTIONS[j] for j in avg.argmin(axis=1)]
-        rows.append(score_method(f"ensemble_engine_{dname}_plus_regression", "ensemble", sh_te,
-                                 [M.ACTION_LEVEL[a] for a in acts], realized_cost(sh_te, acts), fit_s, 0))
+        add(f"ensemble_engine_{dname}_plus_regression", "ensemble", sh_te,
+                                 [M.ACTION_LEVEL[a] for a in acts], realized_cost(sh_te, acts), fit_s, 0)
     print("  ensemble: done")
 
     res = pd.DataFrame(rows)
     res.insert(0, "seed", seed)
     dur = pd.DataFrame(dur_rows)
     dur.insert(0, "seed", seed)
+    if keep_details:
+        details = {"per_ship": pd.DataFrame(per_ship), "samples": fitted_samples, "fit_times": fit_times,
+                   "ev_tr": ev_tr, "ev_te": ev_te, "X_tr": X_tr, "X_te": X_te, "sh_te": sh_te}
+        return res, dur, details
     return res, dur
 
 

@@ -64,6 +64,25 @@ The adaptive engine with the log-normal + Kaplan–Meier mix gave the lowest cos
 
 These numbers come from synthetic data, so they still need to be tested with real data.
 
+### Benchmark v3: is the difference real?
+
+Later I checked the comparison more carefully, using methods from the literature:
+
+- regret per closure, with Wilcoxon / Friedman tests and the Holm correction
+- calibration metrics for the duration models (Uno C-index, time-dependent AUC, Integrated Brier score, D-calibration)
+- a conformal lower bound ("ELP stays closed for at least X hours, 90% of the time")
+
+![Regret by closure length](docs/img/en/v3_regret_by_duration.png)
+
+Short version:
+
+- The chosen method still had the lowest regret. It is significantly better than the simple rule, cost regression and all the ML classifiers.
+- It is **not** significantly better than the other model-based engines on a typical closure. Its advantage comes mostly from the long closures.
+- For closures over 12 hours, the simple rule is still better.
+- The conformal bound reached 90.6% coverage (target 90%) but did not change any decision, so it is better used as extra information for the dispatcher.
+
+The full explanation with all the tables and references is in [docs/BENCHMARK_V3.md](docs/BENCHMARK_V3.md).
+
 ## Demo
 
 A small Streamlit app shows the recommendations on a map, explains them and lets the user approve or change each one. Every decision is saved to a log file.
@@ -102,6 +121,8 @@ Run the full comparison (this takes a while):
 ```bash
 python3 -m src.benchmark.run_benchmark --seeds 42 7 2026
 python3 scripts/validate_results.py
+python3 -m src.benchmark.run_benchmark_v3 --seeds 42 7 2026
+python3 scripts/make_figures_v3.py
 ```
 
 Start the demo:
@@ -123,14 +144,14 @@ python3 scripts/make_figures.py --en
 ```
 src/data_gen/    synthetic data generator (network, scenarios, costs)
 src/model/       first version: duration model + decision engine
-src/benchmark/   all methods and the comparison script
+src/benchmark/   all methods, the comparison scripts (v2, v3), tests and metrics
 src/recommender.py   the final prototype (command line)
 src/demo/        Streamlit demo and the explanation part
 scripts/         figures and bootstrap validation
 data/synthetic/  generated data (seed 42)
 results/         benchmark and validation results
 models/          saved model parameters
-docs/img/        figures and demo screenshots
+docs/            Benchmark v3 write-up, figures and demo screenshots
 ```
 
 ## Limitations

@@ -1,0 +1,16 @@
+method_a,method_b,mean_diff_usd,p_value,p_holm,significant_5pct
+adaptive_weibull,adaptive_mix_lognormal_km,2649.4457870972215,0.8328664161727948,1.0,False
+adaptive_weibull,adaptive_mix_conformal,2649.4457870972215,0.8328664161727948,1.0,False
+adaptive_weibull,adaptive_lognormal,-2187.7362061250005,0.584056453701191,1.0,False
+adaptive_weibull,engine_mix_lognormal_km,-2094.676933624999,0.1885573498498383,1.0,False
+adaptive_weibull,engine_weibull,-7268.49668223611,0.07313806917102693,1.0,False
+adaptive_mix_lognormal_km,adaptive_mix_conformal,0.0,1.0,1.0,False
+adaptive_mix_lognormal_km,adaptive_lognormal,-4837.181993222222,0.9611595909257591,1.0,False
+adaptive_mix_lognormal_km,engine_mix_lognormal_km,-4744.122720722221,0.09184472817753202,1.0,False
+adaptive_mix_lognormal_km,engine_weibull,-9917.942469333333,0.7088842633568615,1.0,False
+adaptive_mix_conformal,adaptive_lognormal,-4837.181993222222,0.9611595909257591,1.0,False
+adaptive_mix_conformal,engine_mix_lognormal_km,-4744.122720722221,0.09184472817753202,1.0,False
+adaptive_mix_conformal,engine_weibull,-9917.942469333333,0.7088842633568615,1.0,False
+adaptive_lognormal,engine_mix_lognormal_km,93.05927250000104,0.5921774964028619,1.0,False
+adaptive_lognormal,engine_weibull,-5080.7604761111115,0.3155263919366913,1.0,False
+engine_mix_lognormal_km,engine_weibull,-5173.81974861111,0.7825803044501396,1.0,False

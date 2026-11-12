@@ -1,0 +1,37 @@
+{
+  "seeds": [
+    42,
+    7,
+    2026
+  ],
+  "chosen_in_v2": "adaptive_mix_lognormal_km",
+  "alpha": 0.1,
+  "friedman_seed_x_scenario": {
+    "blocks": 24,
+    "chi2": 160.71455185261854,
+    "p_value": 5.930044262601196e-26
+  },
+  "top6_by_mean_rank": [
+    "adaptive_weibull",
+    "adaptive_mix_lognormal_km",
+    "adaptive_mix_conformal",
+    "adaptive_lognormal",
+    "engine_mix_lognormal_km",
+    "engine_weibull"
+  ],
+  "conformal_forced_reroutes": {
+    "42": {
+      "shipments": 7584,
+      "forced_reroute": 72
+    },
+    "7": {
+      "shipments": 7582,
+      "forced_reroute": 100
+    },
+    "2026": {
+      "shipments": 7506,
+      "forced_reroute": 65
+    }
+  },
+  "closures_tested": 1383
+}
